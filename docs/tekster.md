@@ -220,7 +220,7 @@ Every text in the app, the emails and the link previews, as of 22 November 2026,
 |---|---|---|
 | I1 | Tabs | Oversikt · Foreldre · Bestillinger · Varer · Oppsett |
 | I2b | Oversikt, no target | **450 kr** til laget (no bar) · Sett et mål under Oppsett for å vise fremdrift → |
-| I2 | Oversikt rows | Salg totalt · Betalt fra foreldre (0 kr av 1 970 kr) · Foreldre · Bestillinger · Frist |
+| I2 | Oversikt rows | Salg totalt · Betalt fra foreldre (0 kr av 1 970 kr) · Barn som har solgt (3; foreldre til samme barn telles som ett barn, som under Foreldre → Barn) · Foreldre · Bestillinger · Frist |
 | I3 | Sign-up box | Påmeldingslenke for foreldre · Kopier lenke · Bli med som selger selv → / Du er med som selger: mine bestillinger → · Del denne i foreldregruppa. Alle med lenken kan melde seg på som selger |
 | I4 | Supplier box | Til leverandøren · *14 stk* · Ingen bestillinger ennå |
 | I5 | Status box | Status · Lås når varene er bestilt fra leverandøren · Lås bestillingene |

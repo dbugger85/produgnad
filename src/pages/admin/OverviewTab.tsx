@@ -9,6 +9,7 @@ import { errorText } from '../../lib/errors'
 import { kr, longDate } from '../../lib/format'
 import { supabase } from '../../lib/supabase'
 import { useConfirm } from '../../components/Confirm'
+import { byChild } from './ParentsTab'
 
 export function OverviewTab({ data, reload }: { data: AdminData; reload: () => Promise<void> }) {
   const { campaign, progress, parents, orders, totals, products, supplier } = data
@@ -20,6 +21,11 @@ export function OverviewTab({ data, reload }: { data: AdminData; reload: () => P
   const joinLink = `${window.location.origin}/bli-med/${campaign.join_code}`
   const owed = totals.reduce((s, t) => s + Number(t.owed), 0)
   const paid = totals.reduce((s, t) => s + Number(t.paid), 0)
+  // Children, with the parents of the same child grouped as in the Foreldre tab. A parent who gave no child name counts as one child
+  const rowsOf = byChild(parents.map((p) => ({ parent: p, totals: totals.find((t) => t.campaign_parent_id === p.id) }))).flatMap((g) =>
+    g.name ? [g.rows] : g.rows.map((r) => [r]),
+  )
+  const kidsSold = rowsOf.filter((rows) => rows.some((r) => Number(r.totals?.owed ?? 0) > 0)).length
 
   async function update(fields: Record<string, string | null>, question: string, label: string, danger = false) {
     if (!(await ask(question, { confirm: label, danger }))) return
@@ -45,6 +51,8 @@ export function OverviewTab({ data, reload }: { data: AdminData; reload: () => P
           <dd className="text-right font-semibold">
             {kr(paid)} av {kr(owed)}
           </dd>
+          <dt>Barn som har solgt</dt>
+          <dd className="text-right">{kidsSold}</dd>
           <dt>Foreldre</dt>
           <dd className="text-right">{parents.length}</dd>
           <dt>Bestillinger</dt>

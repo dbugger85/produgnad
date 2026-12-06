@@ -9,7 +9,7 @@ import { supabase } from '../../lib/supabase'
 import { useConfirm } from '../../components/Confirm'
 
 type Totals = AdminData['totals'][number]
-type Row = { parent: AdminData['parents'][number]; totals: Totals | undefined }
+export type Row = { parent: AdminData['parents'][number]; totals: Totals | undefined }
 
 const num = (v: unknown) => Number(v ?? 0)
 const ordersText = (n: number) => `${n} ${n === 1 ? 'bestilling' : 'bestillinger'}`
@@ -37,7 +37,7 @@ function Owing({ paid, owed }: { paid: number; owed: number }) {
 }
 
 /** Children by first name (case and spaces ignored), A–Å or most to the team first; parents who gave no name go last */
-function byChild(rows: Row[], sort: Sort) {
+export function byChild(rows: Row[], sort: Sort = 'alpha') {
   const groups = new Map<string, { name: string; rows: Row[] }>()
   for (const r of rows) {
     const name = adminChildName(r.parent)
